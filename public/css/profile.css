@@ -1,0 +1,198 @@
+.settings-page {
+    max-width: 920px;
+    margin: 0 auto;
+}
+
+.settings-head {
+    margin-bottom: 28px;
+}
+
+.settings-head h1 {
+    margin: 0 0 7px;
+    color: var(--navy);
+    font-size: 26px;
+    font-weight: 700;
+}
+
+.settings-head p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+
+/* CARD */
+
+.settings-card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 26px 28px;
+    margin-bottom: 20px;
+}
+
+.settings-card-title {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    padding-bottom: 22px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 24px;
+}
+
+.settings-card-title h2 {
+    margin: 1px 0 6px;
+    color: var(--navy);
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.settings-card-title p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+
+/* ICON */
+
+.settings-icon {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    border-radius: 10px;
+    background: #eef2f7;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.settings-icon svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: var(--navy);
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+
+/* FORM */
+
+.settings-form {
+    max-width: 620px;
+}
+
+.form-group {
+    margin-bottom: 19px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 7px;
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.form-group input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 11px 14px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: #fff;
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 14px;
+    transition: border-color .15s, box-shadow .15s;
+}
+
+.form-group input::placeholder {
+    color: #a2aab5;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: var(--navy-soft);
+    box-shadow: 0 0 0 3px rgba(35, 65, 95, .08);
+}
+
+
+/* BUTTON */
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 25px;
+}
+
+.settings-form .btn {
+    cursor: pointer;
+}
+
+
+/* ERROR */
+
+.form-error {
+    display: block;
+    margin-top: 6px;
+    color: var(--red);
+    font-size: 12px;
+}
+
+
+/* DANGER */
+
+.danger-card {
+    border-color: #f0d2d3;
+}
+
+.danger-card .settings-card-title h2 {
+    color: var(--red);
+}
+
+.danger-icon {
+    background: #fdeeee;
+}
+
+.danger-icon svg {
+    stroke: var(--red);
+}
+
+.btn.danger {
+    color: var(--red);
+    border-color: #f5c9cb;
+    background: #fdeeee;
+}
+
+.btn.danger:hover {
+    background: #fadcdd;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 820px) {
+    .settings-page {
+        max-width: 100%;
+    }
+
+    .settings-card {
+        padding: 22px 20px;
+    }
+
+    .settings-card-title {
+        gap: 12px;
+    }
+
+    .settings-form {
+        max-width: 100%;
+    }
+
+    .form-actions {
+        justify-content: flex-start;
+    }
+}

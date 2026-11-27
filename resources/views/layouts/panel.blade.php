@@ -9,6 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ asset('css/dashboard.css') }}">
   <link rel="stylesheet" href="{{ asset('css/pages.css') }}">
+  <link rel="stylesheet" href="{{ asset('css/profile.css') }}">
 </head>
 <body>
   <div class="app">
