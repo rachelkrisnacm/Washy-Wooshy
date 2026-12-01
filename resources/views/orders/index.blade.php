@@ -5,8 +5,8 @@
 @section('content')
   <div class="page-head">
     <h1>Orders</h1>
-    <button type="button" class="btn primary">+ Tambah Order</button>  </div>
-
+    <button type="button" class="btn primary" onclick="document.getElementById('createOrder').showModal()">+ Tambah Order</button>
+  </div>
   <div class="card table-card">
     <table class="data">
       <thead>
@@ -20,4 +20,29 @@
       </tbody>
     </table>
   </div>
+
+    <x-create-modal id="createOrder" title="Tambah Order" :action="route('orders.store')">
+    <label>Customer
+      <select name="customer_id" required>
+        <option value="">-- Pilih customer --</option>
+        @foreach ($customers as $c)
+          <option value="{{ $c->id }}" @selected(old('customer_id') == $c->id)>{{ $c->name }}</option>
+        @endforeach
+      </select>
+    </label>
+    <label>Layanan
+      <select name="service_id" required>
+        <option value="">-- Pilih layanan --</option>
+        @foreach ($services as $s)
+          <option value="{{ $s->id }}" @selected(old('service_id') == $s->id)>{{ $s->name }} (Rp {{ number_format($s->price_per_kg, 0, ',', '.') }}/kg)</option>
+        @endforeach
+      </select>
+    </label>
+    <label>Berat (kg)
+      <input type="number" name="weight" step="0.1" min="0.1" value="{{ old('weight') }}" required>
+    </label>
+    <label class="check">
+      <input type="checkbox" name="is_paid" value="1" @checked(old('is_paid'))> Sudah dibayar
+    </label>
+  </x-create-modal>
 @endsection

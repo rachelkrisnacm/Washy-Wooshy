@@ -5,8 +5,7 @@
 @section('content')
   <div class="page-head">
     <h1>Customers</h1>
-    <button type="button" class="btn primary">+ Tambah Customer</button>
-  </div>
+    <button type="button" class="btn primary" onclick="document.getElementById('createCustomer').showModal()">+ Tambah Customer</button>  </div>
 
   <div class="card table-card">
     <table class="data">
@@ -16,4 +15,16 @@
       </tbody>
     </table>
   </div>
+
+    <x-create-modal id="createCustomer" title="Tambah Customer" :action="route('customers.store')">
+    <label>Nama
+      <input type="text" name="name" value="{{ old('name') }}" required>
+    </label>
+    <label>No. HP
+      <input type="text" name="phone" value="{{ old('phone') }}" required>
+    </label>
+    <label>Alamat
+      <textarea name="address" rows="3">{{ old('address') }}</textarea>
+    </label>
+  </x-create-modal>
 @endsection

@@ -1,0 +1,22 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Supply;
+use Illuminate\Http\Request;
+
+class SupplyController extends Controller
+{
+    public function store(Request $request)
+    {
+        $data = $request->validate([
+            'name'     => ['required', 'string', 'max:255'],
+            'stock'    => ['required', 'integer', 'min:0'],
+            'capacity' => ['required', 'integer', 'min:1', 'gte:stock'],
+        ]);
+
+        Supply::create($data);
+
+        return redirect()->route('supplies.index')->with('success', 'Supply berhasil ditambahkan.');
+    }
+}

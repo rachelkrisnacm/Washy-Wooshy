@@ -1,7 +1,11 @@
 <?php
 
 
+use App\Http\Controllers\CustomerController;
+use App\Http\Controllers\OrderController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\ServiceController;
+use App\Http\Controllers\SupplyController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -10,10 +14,18 @@ Route::get('/', function () {
 
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::view('/dashboard', 'dashboard')->name('dashboard');
-    Route::view('/orders', 'orders.index')->name('orders.index');
+
+    Route::get('/orders', [OrderController::class, 'index'])->name('orders.index');
+    Route::post('/orders', [OrderController::class, 'store'])->name('orders.store');
+
     Route::view('/pricelist', 'pricelist.index')->name('pricelist.index');
+    Route::post('/pricelist', [ServiceController::class, 'store'])->name('pricelist.store');
+
     Route::view('/customers', 'customers.index')->name('customers.index');
+    Route::post('/customers', [CustomerController::class, 'store'])->name('customers.store');
+
     Route::view('/supplies', 'supplies.index')->name('supplies.index');
+    Route::post('/supplies', [SupplyController::class, 'store'])->name('supplies.store');
 });
 
 Route::middleware('auth')->group(function () {

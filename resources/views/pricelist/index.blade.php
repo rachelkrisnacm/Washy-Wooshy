@@ -5,8 +5,7 @@
 @section('content')
   <div class="page-head">
     <h1>Pricelist</h1>
-    <button type="button" class="btn primary">+ Tambah Layanan</button>
-  </div>
+    <button type="button" class="btn primary" onclick="document.getElementById('createService').showModal()">+ Tambah Layanan</button>  </div>
 
   <div class="card table-card">
     <table class="data">
@@ -16,4 +15,13 @@
       </tbody>
     </table>
   </div>
+
+    <x-create-modal id="createService" title="Tambah Layanan" :action="route('pricelist.store')">
+    <label>Nama Layanan
+      <input type="text" name="name" value="{{ old('name') }}" required>
+    </label>
+    <label>Harga per kg (Rp)
+      <input type="number" name="price_per_kg" min="0" value="{{ old('price_per_kg') }}" required>
+    </label>
+  </x-create-modal>
 @endsection

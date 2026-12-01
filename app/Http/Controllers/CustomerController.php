@@ -1,0 +1,22 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Customer;
+use Illuminate\Http\Request;
+
+class CustomerController extends Controller
+{
+    public function store(Request $request)
+    {
+        $data = $request->validate([
+            'name'    => ['required', 'string', 'max:255'],
+            'phone'   => ['required', 'string', 'max:20'],
+            'address' => ['nullable', 'string'],
+        ]);
+
+        Customer::create($data);
+
+        return redirect()->route('customers.index')->with('success', 'Customer berhasil ditambahkan.');
+    }
+}

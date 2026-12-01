@@ -5,8 +5,7 @@
 @section('content')
   <div class="page-head">
     <h1>Supplies</h1>
-    <button type="button" class="btn primary">+ Tambah Supply</button>
-  </div>
+    <button type="button" class="btn primary" onclick="document.getElementById('createSupply').showModal()">+ Tambah Supply</button>  </div>
 
   <div class="card table-card">
     <table class="data">
@@ -16,4 +15,16 @@
       </tbody>
     </table>
   </div>
+
+    <x-create-modal id="createSupply" title="Tambah Supply" :action="route('supplies.store')">
+    <label>Nama
+      <input type="text" name="name" value="{{ old('name') }}" required>
+    </label>
+    <label>Stok
+      <input type="number" name="stock" min="0" value="{{ old('stock') }}" required>
+    </label>
+    <label>Kapasitas
+      <input type="number" name="capacity" min="1" value="{{ old('capacity') }}" required>
+    </label>
+  </x-create-modal>
 @endsection

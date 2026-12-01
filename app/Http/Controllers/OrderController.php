@@ -1,0 +1,43 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Customer;
+use App\Models\Order;
+use App\Models\Service;
+use Illuminate\Http\Request;
+
+class OrderController extends Controller
+{
+    // Hanya untuk mengisi dropdown di form "Tambah Order"
+    public function index()
+    {
+        return view('orders.index', [
+            'customers' => Customer::orderBy('name')->get(),
+            'services'  => Service::orderBy('name')->get(),
+        ]);
+    }
+
+    public function store(Request $request)
+    {
+        $data = $request->validate([
+            'customer_id' => ['required', 'exists:customers,id'],
+            'service_id'  => ['required', 'exists:services,id'],
+            'weight'      => ['required', 'numeric', 'min:0.1'],
+            'is_paid'     => ['nullable', 'boolean'],
+        ]);
+
+        $service = Service::findOrFail($data['service_id']);
+
+        Order::create([
+            'customer_id' => $data['customer_id'],
+            'service_id'  => $data['service_id'],
+            'weight'      => $data['weight'],
+            'total'       => (int) round($data['weight'] * $service->price_per_kg),
+            'status'      => 'pending',
+            'is_paid'     => $request->boolean('is_paid'),
+        ]);
+
+        return redirect()->route('orders.index')->with('success', 'Order berhasil ditambahkan.');
+    }
+}
