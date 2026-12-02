@@ -15,9 +15,41 @@
           <th>Total</th><th>Status</th><th>Bayar</th><th>Tanggal</th><th></th>
         </tr>
       </thead>
-      <tbody>
-        <tr><td colspan="9" class="empty">Belum ada order.</td></tr>
-      </tbody>
+    <tbody>
+      @forelse ($orders as $order)
+        <tr>
+          <td>{{ $order->id }}</td>
+
+          <td>{{ $order->customer?->name ?? '-' }}</td>
+
+          <td>{{ $order->service?->name ?? '-' }}</td>
+
+          <td>{{ $order->weight }} kg</td>
+
+          <td>
+            Rp {{ number_format($order->weight * $order->service->price_per_kg, 0, ',', '.') }}
+          </td>
+
+          <td>{{ $order->status ?? '-' }}</td>
+
+          <td>
+            {{ $order->is_paid ? 'Lunas' : 'Belum Lunas' }}
+          </td>
+
+          <td>
+            {{ $order->created_at?->format('d/m/Y') ?? '-' }}
+          </td>
+
+          <td></td>
+        </tr>
+      @empty
+        <tr>
+          <td colspan="9" class="empty">
+            Belum ada order.
+          </td>
+        </tr>
+      @endforelse
+    </tbody>
     </table>
   </div>
 

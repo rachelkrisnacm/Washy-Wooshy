@@ -7,6 +7,13 @@ use Illuminate\Http\Request;
 
 class CustomerController extends Controller
 {
+    public function index()
+    {
+        return view('customers.index', [
+            'customers' => Customer::orderBy('name')->get(),
+        ]);
+    }
+
     public function store(Request $request)
     {
         $data = $request->validate([
@@ -17,6 +24,7 @@ class CustomerController extends Controller
 
         Customer::create($data);
 
-        return redirect()->route('customers.index')->with('success', 'Customer berhasil ditambahkan.');
+        return redirect()->route('customers.index')
+            ->with('success', 'Customer berhasil ditambahkan.');
     }
 }

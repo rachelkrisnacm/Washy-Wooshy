@@ -15,6 +15,9 @@ class OrderController extends Controller
         return view('orders.index', [
             'customers' => Customer::orderBy('name')->get(),
             'services'  => Service::orderBy('name')->get(),
+            'orders'    => Order::with(['customer', 'service'])
+                            ->latest()
+                            ->get(),
         ]);
     }
 

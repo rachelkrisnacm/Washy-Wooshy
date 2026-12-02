@@ -21,7 +21,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::view('/pricelist', 'pricelist.index')->name('pricelist.index');
     Route::post('/pricelist', [ServiceController::class, 'store'])->name('pricelist.store');
 
-    Route::view('/customers', 'customers.index')->name('customers.index');
+    Route::get('/customers', [CustomerController::class, 'index'])->name('customers.index');
     Route::post('/customers', [CustomerController::class, 'store'])->name('customers.store');
 
     Route::view('/supplies', 'supplies.index')->name('supplies.index');

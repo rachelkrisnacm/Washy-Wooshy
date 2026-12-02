@@ -10,9 +10,21 @@
   <div class="card table-card">
     <table class="data">
       <thead><tr><th>Nama</th><th>No. HP</th><th>Alamat</th><th>Jumlah order</th><th></th></tr></thead>
-      <tbody>
-        <tr><td colspan="5" class="empty">Belum ada customer.</td></tr>
-      </tbody>
+    <tbody>
+        @forelse ($customers as $customer)
+            <tr>
+                <td>{{ $customer->name }}</td>
+                <td>{{ $customer->phone }}</td>
+                <td>{{ $customer->address ?? '-' }}</td>
+                <td>{{ $customer->orders_count }}</td>
+                <td></td>
+            </tr>
+        @empty
+            <tr>
+                <td colspan="5" class="empty">Belum ada customer.</td>
+            </tr>
+        @endforelse
+    </tbody>
     </table>
   </div>
 
