@@ -40,7 +40,14 @@
             {{ $order->created_at?->format('d/m/Y') ?? '-' }}
           </td>
 
-          <td></td>
+          <td>
+            <form method="POST" action="{{ route('orders.destroy', $order) }}"
+                  onsubmit="return confirm('Hapus order #{{ $order->id }}?')">
+              @csrf
+              @method('DELETE')
+              <button type="submit" class="btn sm danger">Hapus</button>
+            </form>
+          </td>
         </tr>
       @empty
         <tr>

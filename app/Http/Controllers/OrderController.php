@@ -43,4 +43,11 @@ class OrderController extends Controller
 
         return redirect()->route('orders.index')->with('success', 'Order berhasil ditambahkan.');
     }
+    public function destroy(Order $order)
+    {
+        $order->delete();
+
+        return redirect()->route('orders.index')
+            ->with('success', 'Order berhasil dihapus.');
+    }
 }

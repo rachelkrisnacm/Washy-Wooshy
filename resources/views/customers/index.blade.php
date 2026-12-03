@@ -17,7 +17,14 @@
                 <td>{{ $customer->phone }}</td>
                 <td>{{ $customer->address ?? '-' }}</td>
                 <td>{{ $customer->orders_count }}</td>
-                <td></td>
+                <td>
+                   <form method="POST" action="{{ route('customers.destroy', $customer) }}"
+                          onsubmit="return confirm('Hapus {{ $customer->name }}?')">
+                        @csrf
+                        @method('DELETE')
+                        <button type="submit" class="btn sm danger">Hapus</button>
+                    </form>
+                </td>
             </tr>
         @empty
             <tr>
