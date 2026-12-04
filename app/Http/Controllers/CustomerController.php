@@ -10,7 +10,7 @@ class CustomerController extends Controller
     public function index()
     {
         return view('customers.index', [
-             'customers' => Customer::withCount('orders')->orderBy('name')->get(),
+            'customers' => Customer::withCount('orders')->orderBy('name')->get(),
         ]);
     }
 
@@ -27,11 +27,27 @@ class CustomerController extends Controller
         return redirect()->route('customers.index')
             ->with('success', 'Customer berhasil ditambahkan.');
     }
-     public function destroy(Customer $customer)
+
+    // UPDATE CUSTOMER
+    public function update(Request $request, Customer $customer)
     {
-        $customer->delete();
+        $data = $request->validate([
+            'name'    => ['required', 'string', 'max:255'],
+            'phone'   => ['required', 'string', 'max:20'],
+            'address' => ['nullable', 'string'],
+        ]);
+
+        $customer->update($data);
+
         return redirect()->route('customers.index')
-        ->with('success', 'Customer berhasil dihapus.');
+            ->with('success', 'Customer berhasil diperbarui.');
     }
 
+    public function destroy(Customer $customer)
+    {
+        $customer->delete();
+
+        return redirect()->route('customers.index')
+            ->with('success', 'Customer berhasil dihapus.');
+    }
 }
