@@ -7,14 +7,18 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ServiceController;
 use App\Http\Controllers\SupplyController;
 use Illuminate\Support\Facades\Route;
+use App\Models\Supply ;
 
 Route::get('/', function () {
     return view('welcome');
 });
 
 Route::middleware(['auth', 'verified'])->group(function () {
-    Route::view('/dashboard', 'dashboard')->name('dashboard');
+Route::get('/dashboard', function () {
+    $supplies = Supply::orderBy('name')->get();
 
+    return view('dashboard', compact('supplies'));
+})->name('dashboard');
     Route::get('/orders', [OrderController::class, 'index'])->name('orders.index');
     Route::post('/orders', [OrderController::class, 'store'])->name('orders.store');
     Route::delete('/orders/{order}', [OrderController::class, 'destroy'])->name('orders.destroy'); // TAMBAH DI SINI (1)

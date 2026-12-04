@@ -89,12 +89,38 @@
           <h3>Supply List</h3>
           <a href="{{ route('supplies.index') }}" class="link small">Update</a>
         </div>
+
         <ul class="supply-list" id="supplyList">
-          <li data-level="0"><div class="supply-top"><span>Softener</span><small></small></div><div class="bar"><div class="fill"></div></div></li>
-          <li data-level="0"><div class="supply-top"><span>Detergent</span><small></small></div><div class="bar"><div class="fill"></div></div></li>
-          <li data-level="0"><div class="supply-top"><span>Plastic wrap</span><small></small></div><div class="bar"><div class="fill"></div></div></li>
-          <li data-level="0"><div class="supply-top"><span>Plastic bag</span><small></small></div><div class="bar"><div class="fill"></div></div></li>
-          <li data-level="0"><div class="supply-top"><span>Perfume</span><small></small></div><div class="bar"><div class="fill"></div></div></li>
+          @forelse ($supplies as $supply)
+            @php
+              $level = $supply->capacity > 0
+                ? min(100, round(($supply->stock / $supply->capacity) * 100))
+                : 0;
+            @endphp
+
+            <li data-level="{{ $level }}"
+                class="{{ $level <= 20 ? 'low' : '' }}">
+
+              <div class="supply-top">
+                <span>{{ $supply->name }}</span>
+                <small>
+                  {{ $supply->stock }}/{{ $supply->capacity }}
+                  {{ $level <= 20 ? '⚠ Stok rendah' : '' }}
+                </small>
+              </div>
+
+              <div class="bar">
+                <div class="fill"></div>
+              </div>
+
+            </li>
+
+          @empty
+            <li>
+              <p>Belum ada supply.</p>
+              <small>Tambahkan supply melalui menu Supplies.</small>
+            </li>
+          @endforelse
         </ul>
       </div>
 
