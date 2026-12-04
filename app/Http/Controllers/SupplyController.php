@@ -7,6 +7,13 @@ use Illuminate\Http\Request;
 
 class SupplyController extends Controller
 {
+    public function index()
+    {
+        $supplies = Supply::orderBy('name')->get();
+
+        return view('supplies.index', compact('supplies'));
+    }
+
     public function store(Request $request)
     {
         $data = $request->validate([
@@ -17,6 +24,7 @@ class SupplyController extends Controller
 
         Supply::create($data);
 
-        return redirect()->route('supplies.index')->with('success', 'Supply berhasil ditambahkan.');
+        return redirect()->route('supplies.index')
+            ->with('success', 'Supply berhasil ditambahkan.');
     }
 }

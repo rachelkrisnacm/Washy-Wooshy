@@ -11,7 +11,25 @@
     <table class="data">
       <thead><tr><th>Nama</th><th>Stok</th><th>Kapasitas</th><th>Level</th><th></th></tr></thead>
       <tbody>
-        <tr><td colspan="5" class="empty">Belum ada supply.</td></tr>
+          @forelse ($supplies as $supply)
+              <tr>
+                  <td>{{ $supply->name }}</td>
+
+                  <td>{{ $supply->stock }}</td>
+
+                  <td>{{ $supply->capacity }}</td>
+
+                  <td>
+                      {{ round(($supply->stock / $supply->capacity) * 100) }}%
+                  </td>
+
+                  <td></td>
+              </tr>
+          @empty
+              <tr>
+                  <td colspan="5" class="empty">Belum ada supply.</td>
+              </tr>
+          @endforelse
       </tbody>
     </table>
   </div>

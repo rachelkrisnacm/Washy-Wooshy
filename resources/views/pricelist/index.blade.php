@@ -11,7 +11,19 @@
     <table class="data">
       <thead><tr><th>Layanan</th><th>Harga per kg</th><th></th></tr></thead>
       <tbody>
-        <tr><td colspan="3" class="empty">Belum ada layanan.</td></tr>
+          @forelse ($services as $service)
+              <tr>
+                  <td>{{ $service->name }}</td>
+                  <td>
+                      Rp {{ number_format($service->price_per_kg, 0, ',', '.') }}
+                  </td>
+                  <td></td>
+              </tr>
+          @empty
+              <tr>
+                  <td colspan="3" class="empty">Belum ada layanan.</td>
+              </tr>
+          @endforelse
       </tbody>
     </table>
   </div>

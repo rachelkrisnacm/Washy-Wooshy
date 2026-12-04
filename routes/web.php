@@ -19,7 +19,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::post('/orders', [OrderController::class, 'store'])->name('orders.store');
     Route::delete('/orders/{order}', [OrderController::class, 'destroy'])->name('orders.destroy'); // TAMBAH DI SINI (1)
 
-    Route::view('/pricelist', 'pricelist.index')->name('pricelist.index');
+    Route::get('/pricelist', [ServiceController::class, 'index'])->name('pricelist.index');
     Route::post('/pricelist', [ServiceController::class, 'store'])->name('pricelist.store');
 
     Route::get('/customers', [CustomerController::class, 'index'])->name('customers.index');
@@ -27,7 +27,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::put('/customers/{customer}', [CustomerController::class, 'update'])->name('customers.update');
     Route::delete('/customers/{customer}', [CustomerController::class, 'destroy'])->name('customers.destroy'); // TAMBAH DI SINI (2)
 
-    Route::view('/supplies', 'supplies.index')->name('supplies.index');
+    Route::get('/supplies', [SupplyController::class, 'index'])->name('supplies.index');
     Route::post('/supplies', [SupplyController::class, 'store'])->name('supplies.store');
 });
 

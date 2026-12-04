@@ -7,6 +7,13 @@ use Illuminate\Http\Request;
 
 class ServiceController extends Controller
 {
+    public function index()
+    {
+        $services = Service::orderBy('name')->get();
+
+        return view('pricelist.index', compact('services'));
+    }
+
     public function store(Request $request)
     {
         $data = $request->validate([
@@ -16,6 +23,7 @@ class ServiceController extends Controller
 
         Service::create($data);
 
-        return redirect()->route('pricelist.index')->with('success', 'Layanan berhasil ditambahkan.');
+        return redirect()->route('pricelist.index')
+            ->with('success', 'Layanan berhasil ditambahkan.');
     }
 }
