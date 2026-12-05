@@ -6,16 +6,41 @@ use App\Models\Customer;
 use App\Models\Order;
 use App\Models\Service;
 use App\Models\Supply;
+use Illuminate\Http\Request; 
 
 class DashboardController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
+         $periods = [
+            '7'  => '7 Hari Terakhir',
+            '30' => '30 Hari Terakhir',
+            '90' => '90 Hari Terakhir',
+        ];
+
+         $period = $request->query('period', '7');
+        if (! array_key_exists($period, $periods)) {
+            $period = '7';
+        }
+
+        $start = now()->subDays((int) $period - 1)->startOfDay();
+        $periodOrders = Order::where('created_at', '>=', $start);
+         $balance = (clone $periodOrders)->where('is_paid', true)->sum('total');
+
+        $unpaidCount = (clone $periodOrders)->where('is_paid', false)->count();
+        $unpaidTotal = (clone $periodOrders)->where('is_paid', false)->sum('total');
+
         return view('dashboard', [
             'orders'    => Order::with(['customer', 'service'])->latest()->take(10)->get(),
             'customers' => Customer::orderBy('name')->get(),
             'services'  => Service::orderBy('name')->get(),
             'supplies'  => Supply::orderBy('name')->get(),
+
+            'periods'     => $periods,
+            'period'      => $period,
+            'balance'     => $balance,
+            'unpaidCount' => $unpaidCount,
+            'unpaidTotal' => $unpaidTotal,
         ]);
     }
 }
