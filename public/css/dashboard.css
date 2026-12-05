@@ -398,3 +398,22 @@ h2 { font-size: 26px; font-weight: 400; }
     color: #0f1b3d;
     background: #fff;
 }
+
+.topbar .profile .avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #e5e7eb;
+    color: #9ca3af;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    overflow: hidden;
+}
+
+.topbar .profile .avatar svg {
+    width: 28px;
+    height: 28px;
+    fill: currentColor;
+}
