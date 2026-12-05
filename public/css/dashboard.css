@@ -226,3 +226,75 @@ h2 { font-size: 26px; font-weight: 400; }
   .title-row { flex-direction: column; align-items: flex-start; gap: 4px; }
 }
 @media (prefers-reduced-motion: reduce) { .fill { transition: none; } }
+
+.customer-card {
+    background: #eef3fa;
+    border-radius: 20px;
+    padding: 24px;
+    color: #142b4e;
+}
+
+.customer-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.customer-card-header h2 {
+    font-size: 20px;
+    font-weight: 500;
+    margin: 0;
+}
+
+.customer-card-header span {
+    font-size: 13px;
+    color: #64748b;
+}
+
+.customer-total {
+    font-size: 28px;
+    font-weight: 600;
+    margin-bottom: 16px;
+}
+
+.customer-chart {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    margin: 0 auto 24px;
+
+    background: conic-gradient(
+        #254b76 0% var(--new-percent),
+        #d5dfec var(--new-percent) 100%
+    );
+}
+
+.customer-legend {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    color: #64748b;
+}
+
+.customer-legend > div {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+}
+
+.legend-dot.new {
+    background: #254b76;
+}
+
+.legend-dot.returning {
+    background: #d5dfec;
+}

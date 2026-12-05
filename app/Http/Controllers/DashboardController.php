@@ -30,6 +30,28 @@ class DashboardController extends Controller
         $unpaidCount = (clone $periodOrders)->where('is_paid', false)->count();
         $unpaidTotal = (clone $periodOrders)->where('is_paid', false)->sum('total');
 
+        $activeCustomers = Customer::whereHas('orders', function ($query) use ($start) {
+            $query->where('created_at', '>=', $start);
+        });
+
+        $newCustomers = (clone $activeCustomers)
+            ->whereDoesntHave('orders', function ($query) use ($start) {
+                $query->where('created_at', '<', $start);
+            })
+            ->count();
+
+        $returningCustomers = (clone $activeCustomers)
+            ->whereHas('orders', function ($query) use ($start) {
+                $query->where('created_at', '<', $start);
+            })
+            ->count();
+
+        $totalCustomers = $newCustomers + $returningCustomers;
+
+        $newPercent = $totalCustomers > 0
+            ? round(($newCustomers / $totalCustomers) * 100, 1)
+            : 0;
+
         return view('dashboard', [
             'orders'    => Order::with(['customer', 'service'])->latest()->take(10)->get(),
             'customers' => Customer::orderBy('name')->get(),
@@ -41,6 +63,11 @@ class DashboardController extends Controller
             'balance'     => $balance,
             'unpaidCount' => $unpaidCount,
             'unpaidTotal' => $unpaidTotal,
+
+            'totalCustomers'     => $totalCustomers,
+            'newCustomers'       => $newCustomers,
+            'returningCustomers' => $returningCustomers,
+            'newPercent'         => $newPercent,
         ]);
     }
 }

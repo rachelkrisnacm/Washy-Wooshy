@@ -146,12 +146,31 @@
       <div class="card customer">
         <div class="card-head">
           <h3>Total Customer</h3>
-          <button class="range plain small">Last 7 Days <svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+
+          <form method="GET" action="{{ route('dashboard') }}">
+            <select name="period" class="range plain small"
+                    onchange="this.form.submit()">
+              @foreach ($periods as $value => $label)
+                <option value="{{ $value }}" @selected($period == $value)>
+                  {{ $label }}
+                </option>
+              @endforeach
+            </select>
+          </form>
         </div>
-        <div class="pie" id="pie"></div>
+
+        <div class="customer-total">
+          {{ $totalCustomers }}
+        </div>
+
+        <div class="pie"
+            id="pie"
+            style="--new-percent: {{ $newPercent }}%">
+        </div>
+
         <p class="legend">
-          <strong>0</strong> returning customers<br>
-          <strong>0</strong> new customers
+          <strong>{{ $returningCustomers }}</strong> returning customers<br>
+          <strong>{{ $newCustomers }}</strong> new customers
         </p>
       </div>
     </aside>
@@ -229,6 +248,24 @@
     .card select.range:focus-visible{
       outline:none;
       box-shadow:none;
+    }
+
+    .customer .customer-total {
+        font-size: 28px;
+        font-weight: 600;
+        margin-bottom: 16px;
+    }
+
+    .customer .pie {
+        background: conic-gradient(
+            #254b76 0% var(--new-percent),
+            #d5dfec var(--new-percent) 100%
+        );
+    }
+
+    .customer .legend {
+        text-align: center;
+        line-height: 1.8;
     }
   </style>
 @endsection
