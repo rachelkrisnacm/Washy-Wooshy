@@ -42,7 +42,7 @@ class CustomerController extends Controller
         return redirect()->route('customers.index')
             ->with('success', 'Customer berhasil diperbarui.');
     }
-
+    // delete customer
     public function destroy(Customer $customer)
     {
         $customer->delete();

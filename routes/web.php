@@ -25,6 +25,8 @@ Route::get('/dashboard', function () {
 
     Route::get('/pricelist', [ServiceController::class, 'index'])->name('pricelist.index');
     Route::post('/pricelist', [ServiceController::class, 'store'])->name('pricelist.store');
+    Route::delete('/pricelist/{service}', [ServiceController::class, 'destroy'])->name('pricelist.destroy');
+
 
     Route::get('/customers', [CustomerController::class, 'index'])->name('customers.index');
     Route::post('/customers', [CustomerController::class, 'store'])->name('customers.store');
@@ -33,6 +35,7 @@ Route::get('/dashboard', function () {
 
     Route::get('/supplies', [SupplyController::class, 'index'])->name('supplies.index');
     Route::post('/supplies', [SupplyController::class, 'store'])->name('supplies.store');
+    Route::delete('/supplies/{supply}', [SupplyController::class, 'destroy'])->name('supplies.destroy');
 });
 
 Route::middleware('auth')->group(function () {

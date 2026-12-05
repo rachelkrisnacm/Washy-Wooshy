@@ -21,6 +21,7 @@
           <th>Kapasitas</th>
           <th>Level</th>
           <th></th>
+          <th></th>
         </tr>
       </thead>
 
@@ -48,6 +49,14 @@
               <span class="badge {{ $level <= 20 ? 'pending' : 'finished' }}">
                 {{ $level <= 20 ? 'Stok Rendah' : 'Tersedia' }}
               </span>
+            </td>
+            <td>
+              <form method="POST" action="{{ route('supplies.destroy', $supply) }}"
+                    onsubmit="return confirm('Hapus {{ $supply->name }}?')">
+                @csrf
+                @method('DELETE')
+                <button type="submit" class="btn sm danger">Hapus</button>
+              </form>
             </td>
           </tr>
 

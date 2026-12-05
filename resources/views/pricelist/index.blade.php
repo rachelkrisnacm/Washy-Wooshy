@@ -17,7 +17,15 @@
                   <td>
                       Rp {{ number_format($service->price_per_kg, 0, ',', '.') }}
                   </td>
-                  <td></td>
+                  <td>
+                    <form method="POST" action="{{ route('pricelist.destroy', $service) }}"
+                            onsubmit="return confirm('Hapus layanan {{ $service->name }}?')">
+                          @csrf
+                          @method('DELETE')
+                          <button type="submit" class="btn sm danger">Hapus</button>
+                      </form>
+
+                  </td>
               </tr>
           @empty
               <tr>

@@ -26,4 +26,19 @@ class ServiceController extends Controller
         return redirect()->route('pricelist.index')
             ->with('success', 'Layanan berhasil ditambahkan.');
     }
+    
+        public function destroy(Service $service)
+    {
+        // Layanan yang masih dipakai order tidak boleh dihapus
+        if ($service->orders()->exists()) {
+            return redirect()->route('pricelist.index')
+                ->withErrors(['Layanan ini masih dipakai oleh order, sehingga tidak dapat dihapus.']);
+        }
+
+        $service->delete();
+
+        return redirect()->route('pricelist.index')
+            ->with('success', 'Layanan berhasil dihapus.');
+    }
+
 }

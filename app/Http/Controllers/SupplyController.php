@@ -27,4 +27,12 @@ class SupplyController extends Controller
         return redirect()->route('supplies.index')
             ->with('success', 'Supply berhasil ditambahkan.');
     }
+    public function destroy(Supply $supply)
+    {
+        $supply->delete();
+
+        return redirect()->route('supplies.index')
+            ->with('success', 'Supply berhasil dihapus.');
+    }
+
 }
