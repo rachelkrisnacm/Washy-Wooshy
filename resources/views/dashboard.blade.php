@@ -26,8 +26,9 @@
             <article class="order-card">
               <div class="order-top">
                 <span class="order-id">{{ $order->code }}</span>
-                <span class="order-badge">{{ $order->status_label }}</span>
-              </div>
+                <span class="order-badge status-{{ $order->status }}">
+                    {{ $order->status_label }}
+                </span>              </div>
               <div class="order-info">
                 <strong>{{ $order->customer?->name ?? '-' }}</strong>
                 <span>{{ $order->service?->name ?? '-' }} &middot; {{ rtrim(rtrim(number_format($order->weight, 2, ',', '.'), '0'), ',') }} kg</span>
@@ -123,10 +124,12 @@
               <div class="supply-top">
                 <span>{{ $supply->name }}</span>
                 <small>
-                  {{ $supply->stock }}/{{ $supply->capacity }}
-                  {{ $level <= 20 ? '⚠ Stok rendah' : '' }}
-                </small>
-              </div>
+                    {{ $supply->stock }}/{{ $supply->capacity }}
+
+                    @if ($level <= 20)
+                        <span class="stock-low">⚠ Stok Rendah</span>
+                    @endif
+                </small>              </div>
 
               <div class="bar">
                 <div class="fill"></div>
@@ -233,9 +236,34 @@
   @endforeach
 
   <style>
+
+  .stock-low {
+      color: #dc2626;
+      font-weight: 600;
+  }
     .order-card .order-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
-    .order-card .order-badge{font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;background:#eef2ff;color:#3b4a7a}
-    .order-card .order-info{display:flex;flex-direction:column;gap:2px;font-size:12px;margin:8px 0}
+
+    .order-card .order-badge {
+        font-size: 11px;
+        font-weight: 600;
+        padding: 4px 10px;
+        border-radius: 999px;
+    }
+
+    .order-card .order-badge.status-finished {
+        background: #dcfce7;
+        color: #15803d;
+    }
+
+    .order-card .order-badge.status-progress {
+        background: #ffedd5;
+        color: #c2410c;
+    }
+
+.order-card .order-badge.status-pending {
+    background: #fee2e2;
+    color: #dc2626;
+}    .order-card .order-info{display:flex;flex-direction:column;gap:2px;font-size:12px;margin:8px 0}
     .order-card .order-info strong{font-size:14px}
     .order-card button.update-status{background:#3b4a7a;color:#fff;border:0;border-radius:8px;padding:8px 16px;font-weight:600;font-size:13px;text-decoration:none;cursor:pointer}
     .order-card button.update-status:hover{background:#2c3a63}
