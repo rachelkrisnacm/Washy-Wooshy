@@ -53,10 +53,16 @@
           <div class="card balance">
             <div class="card-head">
               <h3>Balance</h3>
-              <button class="range">Last 7 Days <svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+              <form method="GET" action="{{ route('dashboard') }}">
+                <select name="period" class="range" onchange="this.form.submit()">
+                  @foreach ($periods as $value => $label)
+                    <option value="{{ $value }}" @selected($period == $value)>{{ $label }}</option>
+                  @endforeach
+                </select>
+              </form>
             </div>
             <div class="amount">
-              <span class="value masked" id="balanceValue">Rp 0</span>
+              <span class="value masked" id="balanceValue">Rp {{ number_format($balance, 0, ',', '.') }}</span>
               <button class="eye" data-target="balanceValue" aria-label="Tampilkan atau sembunyikan"><svg viewBox="0 0 24 24"><path d="M3 3l18 18"/><path d="M10.6 6.1A9.7 9.7 0 0 1 12 6c6 0 9.5 6 9.5 6a16 16 0 0 1-3 3.6"/><path d="M6.3 7.6A16 16 0 0 0 2.5 12S6 18 12 18a9.6 9.6 0 0 0 4-.9"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></button>
             </div>
           </div>
@@ -64,15 +70,20 @@
           <div class="card unpaid">
             <div class="card-head">
               <h3>Unpaid Orders</h3>
-              <button class="range plain">Last 7 Days <svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
-            </div>
-            <div class="amount">
-              <span class="value masked" id="unpaidValue">Rp 0</span>
+              <form method="GET" action="{{ route('dashboard') }}">
+                <select name="period" class="range plain" onchange="this.form.submit()">
+                  @foreach ($periods as $value => $label)
+                    <option value="{{ $value }}" @selected($period == $value)>{{ $label }}</option>
+                  @endforeach
+                </select>
+              </form>
+        </div>
+        <div class="amount">
+              <span class="value masked" id="unpaidValue">Rp {{ number_format($unpaidTotal, 0, ',', '.') }}</span>
               <button class="eye" data-target="unpaidValue" aria-label="Tampilkan atau sembunyikan"><svg viewBox="0 0 24 24"><path d="M3 3l18 18"/><path d="M10.6 6.1A9.7 9.7 0 0 1 12 6c6 0 9.5 6 9.5 6a16 16 0 0 1-3 3.6"/><path d="M6.3 7.6A16 16 0 0 0 2.5 12S6 18 12 18a9.6 9.6 0 0 0 4-.9"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></button>
             </div>
           </div>
         </div>
-
         <div class="card order-status">
           <div class="status-row">
             <span class="status-icon grey"><svg viewBox="0 0 24 24"><path d="M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg></span>
@@ -205,6 +216,45 @@
     .status-opt{padding:11px;border:1px solid #d1d5db;border-radius:8px;background:#fff;font:inherit;font-weight:600;cursor:pointer}
     .status-opt:hover{background:#eef2ff;border-color:#3b4a7a}
     .status-opt.current{background:#3b4a7a;color:#fff;border-color:#3b4a7a}
+    .card-head form{margin:0}
+
+    .card select.range{
+      -webkit-appearance:none;
+      appearance:none;
+      background-color:transparent;  
+      border:0;
+      outline:0;
+      box-shadow:none;
+      margin:0;
+      padding:0 18px 0 0;          
+      font:inherit;
+      font-size:13px;
+      font-weight:600;
+      cursor:pointer;
+      text-align:right;
+      background-repeat:no-repeat;
+      background-position:right center;
+      background-size:12px;
+    }
+    .card.balance select.range{
+      color:rgba(255,255,255,.9);
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    }
+
+    .card.unpaid select.range{
+      color:#1f3a63;
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231f3a63' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    }
+    .card select.range option{
+      color:#0f1b3d;
+      background:#fff;
+    }
+    .card select.range:focus,
+    .card select.range:focus-visible{
+      outline:none;
+      box-shadow:none;
+    }
+
   </style>
 @endsection
 
