@@ -298,3 +298,103 @@ h2 { font-size: 26px; font-weight: 400; }
 .legend-dot.returning {
     background: #d5dfec;
 }
+
+.customer-card {
+    background: #eef3fa;
+    border-radius: 20px;
+    padding: 24px;
+    color: #142b4e;
+}
+
+.customer-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.customer-card-header h2 {
+    font-size: 20px;
+    font-weight: 500;
+    margin: 0;
+}
+
+.customer-card-header span {
+    font-size: 13px;
+    color: #64748b;
+}
+
+.customer-total {
+    font-size: 28px;
+    font-weight: 600;
+    margin-bottom: 16px;
+}
+
+.customer-chart {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    margin: 0 auto 24px;
+
+    background: conic-gradient(
+        #254b76 0% var(--new-percent),
+        #d5dfec var(--new-percent) 100%
+    );
+}
+
+.customer-legend {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    color: #64748b;
+}
+
+.customer-legend > div {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+}
+
+.legend-dot.new {
+    background: #254b76;
+}
+
+.legend-dot.returning {
+    background: #d5dfec;
+}
+
+.customer-card-header form {
+    margin: 0;
+}
+
+.customer-period {
+    appearance: none;
+    -webkit-appearance: none;
+    border: 0;
+    outline: 0;
+    background-color: transparent;
+    color: #43638b;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+
+    padding-right: 18px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2343638b' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right center;
+    background-size: 12px;
+}
+
+.customer-period option {
+    color: #0f1b3d;
+    background: #fff;
+}

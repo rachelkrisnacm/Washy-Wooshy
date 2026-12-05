@@ -143,17 +143,46 @@
         </ul>
       </div>
 
-      <div class="card customer">
-        <div class="card-head">
-          <h3>Total Customer</h3>
-          <button class="range plain small">Last 7 Days <svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+    <div class="customer-card">
+        <div class="customer-card-header">
+            <h2>Total Customer</h2>
+                <form method="GET" action="{{ route('dashboard') }}">
+        <select name="period" class="customer-period" onchange="this.form.submit()">
+            @foreach ($periods as $value => $label)
+                <option value="{{ $value }}" @selected($period == $value)>
+                    {{ $label }}
+                </option>
+            @endforeach
+        </select>
         </div>
-        <div class="pie" id="pie"></div>
-        <p class="legend">
-          <strong>0</strong> returning customers<br>
-          <strong>0</strong> new customers
-        </p>
-      </div>
+
+        <div class="customer-total">
+            {{ $totalCustomers }}
+        </div>
+
+        @php
+            $chartBackground = $newPercent >= 100
+                ? '#254b76'
+                : ($newPercent <= 0
+                    ? '#d5dfec'
+                    : "conic-gradient(#254b76 0% {$newPercent}%, #d5dfec {$newPercent}% 100%)");
+        @endphp
+
+        <div class="customer-chart" style="background: {{ $chartBackground }};">
+        </div>
+        
+        <div class="customer-legend">
+            <div>
+                <span class="legend-dot new"></span>
+                <span>{{ $newCustomers }} new customers</span>
+            </div>
+
+            <div>
+                <span class="legend-dot returning"></span>
+                <span>{{ $returningCustomers }} returning customers</span>
+            </div>
+        </div>
+    </div>
     </aside>
   </div>
 
@@ -255,6 +284,23 @@
       box-shadow:none;
     }
 
+    .customer .customer-total {
+        font-size: 28px;
+        font-weight: 600;
+        margin-bottom: 16px;
+    }
+
+    .customer .pie {
+        background: conic-gradient(
+            #254b76 0% var(--new-percent),
+            #d5dfec var(--new-percent) 100%
+        );
+    }
+
+    .customer .legend {
+        text-align: center;
+        line-height: 1.8;
+    }
   </style>
 @endsection
 
