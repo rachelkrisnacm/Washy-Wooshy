@@ -18,6 +18,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/orders', [OrderController::class, 'index'])->name('orders.index');
     Route::post('/orders', [OrderController::class, 'store'])->name('orders.store');
     Route::put('/orders/{order}', [OrderController::class, 'update'])->name('orders.update');
+    Route::patch('/orders/{order}/status', [OrderController::class, 'updateStatus'])->name('orders.status');
     Route::delete('/orders/{order}', [OrderController::class, 'destroy'])->name('orders.destroy'); // TAMBAH DI SINI (1)
 
     Route::get('/pricelist', [ServiceController::class, 'index'])->name('pricelist.index');

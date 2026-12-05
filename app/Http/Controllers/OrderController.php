@@ -49,25 +49,38 @@ class OrderController extends Controller
 
     public function update(Request $request, Order $order)
     {
-    $data = $request->validate([
-        'customer_id' => ['required', 'exists:customers,id'],
-        'service_id'  => ['required', 'exists:services,id'],
-        'weight'      => ['required', 'numeric', 'min:0.1'],
-        'is_paid'     => ['nullable', 'boolean'],
-    ]);
+        $data = $request->validate([
+            'customer_id' => ['required', 'exists:customers,id'],
+            'service_id'  => ['required', 'exists:services,id'],
+            'weight'      => ['required', 'numeric', 'min:0.1'],
+            'is_paid'     => ['nullable', 'boolean'],
+        ]);
 
-    $service = Service::findOrFail($data['service_id']);
+        $service = Service::findOrFail($data['service_id']);
 
-    $order->update([
-        'customer_id' => $data['customer_id'],
-        'service_id'  => $data['service_id'],
-        'weight'      => $data['weight'],
-        'total'       => (int) round($data['weight'] * $service->price_per_kg),
-        'is_paid'     => $request->boolean('is_paid'),
-    ]);
+        $order->update([
+            'customer_id' => $data['customer_id'],
+            'service_id'  => $data['service_id'],
+            'weight'      => $data['weight'],
+            'total'       => (int) round($data['weight'] * $service->price_per_kg),
+            'is_paid'     => $request->boolean('is_paid'),
+        ]);
 
-    return redirect()->route('orders.index')
-        ->with('success', 'Order berhasil diperbarui.');
+        return redirect()->route('orders.index')
+            ->with('success', 'Order berhasil diperbarui.');
+    }
+
+    // Update status order (dipakai tombol "Update Status" di dashboard)
+    public function updateStatus(Request $request, Order $order)
+    {
+        $data = $request->validate([
+            'status' => ['required', 'in:pending,progress,finished'],
+        ]);
+
+        $order->update(['status' => $data['status']]);
+
+        return redirect()->back()
+            ->with('success', 'Status order ' . $order->code . ' diubah menjadi ' . $order->status_label . '.');
     }
 
     // delete order

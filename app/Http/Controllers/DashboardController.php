@@ -12,20 +12,20 @@ class DashboardController extends Controller
 {
     public function index(Request $request)
     {
-         $periods = [
+        $periods = [
             '7'  => '7 Hari Terakhir',
             '30' => '30 Hari Terakhir',
             '90' => '90 Hari Terakhir',
         ];
 
-         $period = $request->query('period', '7');
+        $period = $request->query('period', '7');
         if (! array_key_exists($period, $periods)) {
             $period = '7';
         }
 
         $start = now()->subDays((int) $period - 1)->startOfDay();
         $periodOrders = Order::where('created_at', '>=', $start);
-         $balance = (clone $periodOrders)->where('is_paid', true)->sum('total');
+        $balance = (clone $periodOrders)->where('is_paid', true)->sum('total');
 
         $unpaidCount = (clone $periodOrders)->where('is_paid', false)->count();
         $unpaidTotal = (clone $periodOrders)->where('is_paid', false)->sum('total');
@@ -53,10 +53,13 @@ class DashboardController extends Controller
             : 0;
 
         return view('dashboard', [
-            'orders'    => Order::with(['customer', 'service'])->latest()->take(10)->get(),
-            'customers' => Customer::orderBy('name')->get(),
-            'services'  => Service::orderBy('name')->get(),
-            'supplies'  => Supply::orderBy('name')->get(),
+            'orders'        => Order::with(['customer', 'service'])->latest()->take(10)->get(),
+            'customers'     => Customer::orderBy('name')->get(),
+            'services'      => Service::orderBy('name')->get(),
+            'supplies'      => Supply::orderBy('name')->get(),
+            'pendingCount'  => Order::where('status', 'pending')->count(),
+            'progressCount' => Order::where('status', 'progress')->count(),
+            'finishedCount' => Order::where('status', 'finished')->count(),
 
             'periods'     => $periods,
             'period'      => $period,
