@@ -51,12 +51,21 @@
               </span>
             </td>
             <td>
+              <div class ="supply-actions">
+                {{--TOMBOL HAPUS--}}
               <form method="POST" action="{{ route('supplies.destroy', $supply) }}"
                     onsubmit="return confirm('Hapus {{ $supply->name }}?')">
                 @csrf
                 @method('DELETE')
                 <button type="submit" class="btn sm danger">Hapus</button>
               </form>
+
+                {{-- TOMBOL EDIT --}}
+                <button type="button" class="btn sm"
+                    onclick="document.getElementById('editSupply{{ $supply->id }}').showModal()">
+                    Edit
+                </button>       
+</div>       
             </td>
           </tr>
 
@@ -70,6 +79,46 @@
       </tbody>
     </table>
   </div>
+
+  {{-- MODAL EDIT SUPPLY --}}
+@foreach ($supplies as $supply)
+    <dialog id="editSupply{{ $supply->id }}" class="create-modal">
+        <form method="POST"
+            action="{{ route('supplies.update', $supply) }}">
+
+            @csrf
+            @method('PUT')
+
+            <h2>Edit Supply</h2>
+
+            <label>Nama
+                <input type="text" name="name"
+                    value="{{ $supply->name }}" required>
+            </label>
+
+            <label>Stok
+                <input type="number" name="stock"
+                    min="0" value="{{ $supply->stock }}" required>
+            </label>
+
+            <label>Kapasitas
+                <input type="number" name="capacity"
+                    min="1" value="{{ $supply->capacity }}" required>
+            </label>
+
+            <div class="actions">
+                <button type="button" class="btn"
+                    onclick="this.closest('dialog').close()">
+                    Batal
+                </button>
+
+                <button type="submit" class="btn primary">
+                    Simpan Perubahan
+                </button>
+            </div>
+        </form>
+    </dialog>
+@endforeach
 
   {{-- MODAL TAMBAH SUPPLY --}}
   <x-create-modal id="createSupply" title="Tambah Supply"

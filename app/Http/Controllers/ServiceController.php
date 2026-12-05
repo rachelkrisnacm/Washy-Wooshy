@@ -26,6 +26,19 @@ class ServiceController extends Controller
         return redirect()->route('pricelist.index')
             ->with('success', 'Layanan berhasil ditambahkan.');
     }
+
+    public function update(Request $request, Service $service)
+    {
+    $data = $request->validate([
+        'name'         => ['required', 'string', 'max:255'],
+        'price_per_kg' => ['required', 'integer', 'min:0'],
+    ]);
+
+    $service->update($data);
+
+    return redirect()->route('pricelist.index')
+        ->with('success', 'Layanan berhasil diperbarui.');
+    }
     
         public function destroy(Service $service)
     {

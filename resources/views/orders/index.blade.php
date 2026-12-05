@@ -41,12 +41,21 @@
           </td>
 
           <td>
+            <div class="order-actions">
             <form method="POST" action="{{ route('orders.destroy', $order) }}"
                   onsubmit="return confirm('Hapus order #{{ $order->id }}?')">
               @csrf
               @method('DELETE')
               <button type="submit" class="btn sm danger">Hapus</button>
             </form>
+
+             {{-- TOMBOL EDIT --}}
+        <button type="button" class="btn sm"
+            onclick="document.getElementById('editOrder{{ $order->id }}').showModal()">
+            Edit
+        </button>
+
+    </div>
           </td>
         </tr>
       @empty
@@ -60,6 +69,66 @@
     </table>
   </div>
 
+  {{-- MODAL EDIT/UPDATE ORDER --}}
+@foreach ($orders as $order)
+    <dialog id="editOrder{{ $order->id }}" class="create-modal">
+        <form method="POST"
+            action="{{ route('orders.update', $order) }}">
+
+            @csrf
+            @method('PUT')
+
+            <h2>Edit Order #{{ $order->id }}</h2>
+
+            <label>Customer
+                <select name="customer_id" required>
+                    @foreach ($customers as $c)
+                        <option value="{{ $c->id }}"
+                            @selected($order->customer_id == $c->id)>
+                            {{ $c->name }}
+                        </option>
+                    @endforeach
+                </select>
+            </label>
+
+            <label>Layanan
+                <select name="service_id" required>
+                    @foreach ($services as $s)
+                        <option value="{{ $s->id }}"
+                            @selected($order->service_id == $s->id)>
+                            {{ $s->name }} (Rp {{ number_format($s->price_per_kg, 0, ',', '.') }}/kg)
+                        </option>
+                    @endforeach
+                </select>
+            </label>
+
+            <label>Berat (kg)
+                <input type="number" name="weight"
+                    step="0.1" min="0.1"
+                    value="{{ $order->weight }}" required>
+            </label>
+
+            <label class="check">
+                <input type="checkbox" name="is_paid" value="1"
+                    @checked($order->is_paid)>
+                Sudah dibayar
+            </label>
+
+            <div class="actions">
+                <button type="button" class="btn"
+                    onclick="this.closest('dialog').close()">
+                    Batal
+                </button>
+
+                <button type="submit" class="btn primary">
+                    Simpan Perubahan
+                </button>
+            </div>
+        </form>
+    </dialog>
+@endforeach
+
+  {{-- MODAL CREATE ORDER --}}
     <x-create-modal id="createOrder" title="Tambah Order" :action="route('orders.store')">
     <label>Customer
       <select name="customer_id" required>

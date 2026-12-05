@@ -18,6 +18,8 @@
                       Rp {{ number_format($service->price_per_kg, 0, ',', '.') }}
                   </td>
                   <td>
+                    <div class ="pricelist-actions">
+                    {{-- TOMBOL HAPUS --}}
                     <form method="POST" action="{{ route('pricelist.destroy', $service) }}"
                             onsubmit="return confirm('Hapus layanan {{ $service->name }}?')">
                           @csrf
@@ -25,6 +27,12 @@
                           <button type="submit" class="btn sm danger">Hapus</button>
                       </form>
 
+                    {{-- TOMBOL EDIT --}}
+                  <button type="button" class="btn sm"
+                    onclick="document.getElementById('editService{{ $service->id }}').showModal()">
+                    Edit
+                  </button>
+</div>
                   </td>
               </tr>
           @empty
@@ -35,6 +43,40 @@
       </tbody>
     </table>
   </div>
+
+        {{-- MODAL UPDATE PRICELIST --}}
+      @foreach ($services as $service)
+        <dialog id="editService{{ $service->id }}" class="create-modal">
+          <form method="POST"
+            action="{{ route('pricelist.update', $service) }}">
+        @csrf
+        @method('PUT')
+
+        <h2>Edit Layanan</h2>
+
+        <label>Nama Layanan
+          <input type="text" name="name"
+            value="{{ $service->name }}" required>
+        </label>
+
+        <label>Harga per kg (Rp)
+          <input type="number" name="price_per_kg"
+            min="0" value="{{ $service->price_per_kg }}" required>
+        </label>
+
+        <div class="actions">
+          <button type="button" class="btn"
+            onclick="this.closest('dialog').close()">
+            Batal
+          </button>
+
+          <button type="submit" class="btn primary">
+            Simpan Perubahan
+          </button>
+        </div>
+      </form>
+    </dialog>
+  @endforeach
 
     <x-create-modal id="createService" title="Tambah Layanan" :action="route('pricelist.store')">
     <label>Nama Layanan

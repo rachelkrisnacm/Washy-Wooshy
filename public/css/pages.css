@@ -65,3 +65,51 @@ td.actions form { margin: 0; }
 .customer-actions form {
     margin: 0;
 }
+
+.pricelist-actions {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+}
+
+.pricelist-actions form {
+    margin: 0;
+    display: inline-flex;
+}
+
+.pricelist-actions button {
+    white-space: nowrap;
+}
+
+.supply-actions {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+}
+
+.supply-actions form {
+    margin: 0;
+    display: inline-flex;
+}
+
+.supply-actions button {
+    white-space: nowrap;
+}
+
+.order-actions {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+}
+
+.order-actions form {
+    margin: 0;
+    display: inline-flex;
+}
+
+.order-actions button {
+    white-space: nowrap;
+}

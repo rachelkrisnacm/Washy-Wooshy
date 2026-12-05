@@ -21,10 +21,12 @@ Route::get('/dashboard', function () {
 })->name('dashboard');
     Route::get('/orders', [OrderController::class, 'index'])->name('orders.index');
     Route::post('/orders', [OrderController::class, 'store'])->name('orders.store');
+    Route::put('/orders/{order}', [OrderController::class, 'update'])->name('orders.update');
     Route::delete('/orders/{order}', [OrderController::class, 'destroy'])->name('orders.destroy'); // TAMBAH DI SINI (1)
 
     Route::get('/pricelist', [ServiceController::class, 'index'])->name('pricelist.index');
     Route::post('/pricelist', [ServiceController::class, 'store'])->name('pricelist.store');
+    Route::put('/pricelist/{service}', [ServiceController::class, 'update'])->name('pricelist.update');
     Route::delete('/pricelist/{service}', [ServiceController::class, 'destroy'])->name('pricelist.destroy');
 
 
@@ -35,6 +37,7 @@ Route::get('/dashboard', function () {
 
     Route::get('/supplies', [SupplyController::class, 'index'])->name('supplies.index');
     Route::post('/supplies', [SupplyController::class, 'store'])->name('supplies.store');
+    Route::put('/supplies/{supply}', [SupplyController::class, 'update'])->name('supplies.update');
     Route::delete('/supplies/{supply}', [SupplyController::class, 'destroy'])->name('supplies.destroy');
 });
 
