@@ -5,6 +5,13 @@
 @section('content')
   <div class="page-head">
     <h1>Orders</h1>
+      <form method="GET" action="{{ route('orders.index') }}" class="orders-search">
+      <input type="text" name="q" value="{{ $q }}" placeholder="Cari customer, layanan, ID, atau status">
+      <button type="submit" class="btn">Cari</button>
+      @if ($q !== '')
+        <a href="{{ route('orders.index') }}" class="btn">Reset</a>
+      @endif
+    </form>
     <button type="button" class="btn primary" onclick="document.getElementById('createOrder').showModal()">+ Tambah Order</button>
   </div>
   <div class="card table-card">
@@ -61,7 +68,7 @@
       @empty
         <tr>
           <td colspan="9" class="empty">
-            Belum ada order.
+            {{ $q !== '' ? 'Tidak ada order yang cocok dengan "'.$q.'".' : 'Belum ada order.' }}
           </td>
         </tr>
       @endforelse
@@ -153,4 +160,8 @@
       <input type="checkbox" name="is_paid" value="1" @checked(old('is_paid'))> Sudah dibayar
     </label>
   </x-create-modal>
+    <style>
+    .orders-search{display:flex;gap:8px;align-items:center;flex:1;max-width:420px;margin:0 16px}
+    .orders-search input{flex:1;padding:9px 12px;border:1px solid #d1d5db;border-radius:8px;font:inherit}
+  </style>
 @endsection

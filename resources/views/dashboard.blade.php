@@ -17,10 +17,6 @@
       </div>
 
       <div class="orders-wrap">
-        <button type="button" class="add-order" aria-label="Tambah order" onclick="document.getElementById('createOrderDashboard').showModal()">
-          <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
-        </button>
-
         <div class="orders-scroll" id="orderList">
           @foreach ($orders as $order)
             <article class="order-card">
@@ -189,32 +185,6 @@
     </aside>
   </div>
 
-  <x-create-modal id="createOrderDashboard" title="Tambah Order" :action="route('orders.store')">
-    <input type="hidden" name="from" value="dashboard">
-    <label>Customer
-      <select name="customer_id" required>
-        <option value="">-- Pilih customer --</option>
-        @foreach ($customers as $c)
-          <option value="{{ $c->id }}">{{ $c->name }}</option>
-        @endforeach
-      </select>
-    </label>
-    <label>Layanan
-      <select name="service_id" required>
-        <option value="">-- Pilih layanan --</option>
-        @foreach ($services as $s)
-          <option value="{{ $s->id }}">{{ $s->name }} (Rp {{ number_format($s->price_per_kg, 0, ',', '.') }}/kg)</option>
-        @endforeach
-      </select>
-    </label>
-    <label>Berat (kg)
-      <input type="number" name="weight" step="0.1" min="0.1" required>
-    </label>
-    <label class="check">
-      <input type="checkbox" name="is_paid" value="1"> Sudah dibayar
-    </label>
-  </x-create-modal>
-
   {{-- MODAL UPDATE STATUS (satu per order) --}}
   @foreach ($orders as $order)
     <dialog id="statusOrder{{ $order->id }}" class="create-modal">
@@ -241,7 +211,12 @@
       color: #dc2626;
       font-weight: 600;
   }
-    .order-card .order-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+
+  .create-modal{border:0;border-radius:14px;padding:24px;width:min(420px,92vw);box-shadow:0 20px 50px rgba(0,0,0,.2)}
+  .create-modal::backdrop{background:rgba(0,0,0,.4)}
+  .create-modal h2{margin:0 0 16px;font-size:18px}
+  .create-modal .actions{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
+  .order-card .order-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
 
     .order-card .order-badge {
         font-size: 11px;

@@ -56,11 +56,7 @@
 
     <div class="content">
       <header class="topbar">
-        <label class="search">
-          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-          <input type="text" id="globalSearch" placeholder="Search">
-        </label>
-        <div class="topbar-right">
+          <div class="topbar-right" style="margin-left:auto">
           <button class="icon-btn" aria-label="Notifications">
             <svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg>
           </button>

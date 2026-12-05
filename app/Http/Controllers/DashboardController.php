@@ -4,7 +4,6 @@ namespace App\Http\Controllers;
 
 use App\Models\Customer;
 use App\Models\Order;
-use App\Models\Service;
 use App\Models\Supply;
 use Illuminate\Http\Request; 
 
@@ -76,8 +75,6 @@ class DashboardController extends Controller
 
         return view('dashboard', [
             'orders'        => Order::with(['customer', 'service'])->latest()->take(10)->get(),
-            'customers'     => Customer::orderBy('name')->get(),
-            'services'      => Service::orderBy('name')->get(),
             'supplies'      => Supply::orderBy('name')->get(),
             'pendingCount'  => Order::where('status', 'pending')->count(),
             'progressCount' => Order::where('status', 'progress')->count(),
