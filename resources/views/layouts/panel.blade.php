@@ -15,9 +15,9 @@
   <div class="app">
 
     <aside class="sidebar">
-      <div class="logo">
-        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7a2 2 0 1 0-2-2"/><path d="M12 7v2l9 6a1 1 0 0 1-.6 1.8H3.6A1 1 0 0 1 3 15l9-6"/></svg>
-      </div>
+<div class="logo">
+    <img src="{{ asset('css/logowashywooshy.png') }}" alt="Washy Wooshy Logo">
+</div>
       <nav class="menu">
         <a href="{{ route('dashboard') }}" class="menu-item {{ request()->routeIs('dashboard') ? 'active' : '' }}">
           <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
@@ -57,9 +57,6 @@
     <div class="content">
       <header class="topbar">
           <div class="topbar-right" style="margin-left:auto">
-          <button class="icon-btn" aria-label="Notifications">
-            <svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg>
-          </button>
 <a href="{{ route('profile.edit') }}" class="profile" id="profileBtn">
     <span class="avatar">
         <svg viewBox="0 0 24 24" aria-hidden="true">
