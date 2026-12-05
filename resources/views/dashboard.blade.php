@@ -17,26 +17,34 @@
       </div>
 
       <div class="orders-wrap">
-        <button type="button" class="add-order" aria-label="Tambah order">
+        <button type="button" class="add-order" aria-label="Tambah order" onclick="document.getElementById('createOrderDashboard').showModal()">
           <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
         </button>
 
         <div class="orders-scroll" id="orderList">
-          <article class="order-card">
-            <div class="order-top"><span class="order-id"></span></div>
-            <p class="order-none">Belum ada pesanan</p>
-            <button type="button" class="update">Update</button>
-          </article>
-          <article class="order-card">
-            <div class="order-top"><span class="order-id"></span></div>
-            <p class="order-none">Belum ada pesanan</p>
-            <button type="button" class="update">Update</button>
-          </article>
-          <article class="order-card">
-            <div class="order-top"><span class="order-id"></span></div>
-            <p class="order-none">Belum ada pesanan</p>
-            <button type="button" class="update">Update</button>
-          </article>
+          @foreach ($orders as $order)
+            <article class="order-card">
+              <div class="order-top">
+                <span class="order-id">{{ $order->code }}</span>
+                <span class="order-badge">{{ $order->status_label }}</span>
+              </div>
+              <div class="order-info">
+                <strong>{{ $order->customer?->name ?? '-' }}</strong>
+                <span>{{ $order->service?->name ?? '-' }} &middot; {{ rtrim(rtrim(number_format($order->weight, 2, ',', '.'), '0'), ',') }} kg</span>
+                <span>Rp {{ number_format($order->total, 0, ',', '.') }} &middot; {{ $order->is_paid ? 'Lunas' : 'Belum bayar' }}</span>
+              </div>
+              <button type="button" class="update">Update</button>
+            </article>
+          @endforeach
+
+          {{-- Kartu kosong supaya minimal tetap ada 3 kartu --}}
+          @for ($i = $orders->count(); $i < 3; $i++)
+            <article class="order-card">
+              <div class="order-top"><span class="order-id"></span></div>
+              <p class="order-none">Belum ada pesanan</p>
+              <button type="button" class="update">Update</button>
+            </article>
+          @endfor
         </div>
       </div>
 
@@ -137,6 +145,39 @@
       </div>
     </aside>
   </div>
+
+  <x-create-modal id="createOrderDashboard" title="Tambah Order" :action="route('orders.store')">
+    <input type="hidden" name="from" value="dashboard">
+    <label>Customer
+      <select name="customer_id" required>
+        <option value="">-- Pilih customer --</option>
+        @foreach ($customers as $c)
+          <option value="{{ $c->id }}">{{ $c->name }}</option>
+        @endforeach
+      </select>
+    </label>
+    <label>Layanan
+      <select name="service_id" required>
+        <option value="">-- Pilih layanan --</option>
+        @foreach ($services as $s)
+          <option value="{{ $s->id }}">{{ $s->name }} (Rp {{ number_format($s->price_per_kg, 0, ',', '.') }}/kg)</option>
+        @endforeach
+      </select>
+    </label>
+    <label>Berat (kg)
+      <input type="number" name="weight" step="0.1" min="0.1" required>
+    </label>
+    <label class="check">
+      <input type="checkbox" name="is_paid" value="1"> Sudah dibayar
+    </label>
+  </x-create-modal>
+
+  <style>
+    .order-card .order-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+    .order-card .order-badge{font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;background:#eef2ff;color:#3b4a7a}
+    .order-card .order-info{display:flex;flex-direction:column;gap:2px;font-size:12px;margin:8px 0}
+    .order-card .order-info strong{font-size:14px}
+  </style>
 @endsection
 
 @push('scripts')

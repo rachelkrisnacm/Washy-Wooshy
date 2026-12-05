@@ -28,6 +28,7 @@ class OrderController extends Controller
             'service_id'  => ['required', 'exists:services,id'],
             'weight'      => ['required', 'numeric', 'min:0.1'],
             'is_paid'     => ['nullable', 'boolean'],
+            'from'        => ['nullable', 'in:dashboard'],
         ]);
 
         $service = Service::findOrFail($data['service_id']);
@@ -41,7 +42,9 @@ class OrderController extends Controller
             'is_paid'     => $request->boolean('is_paid'),
         ]);
 
-        return redirect()->route('orders.index')->with('success', 'Order berhasil ditambahkan.');
+        $route = ($data['from'] ?? null) === 'dashboard' ? 'dashboard' : 'orders.index';
+
+        return redirect()->route($route)->with('success', 'Order berhasil ditambahkan.');
     }
 
     public function update(Request $request, Order $order)

@@ -1,24 +1,20 @@
 <?php
 
-
 use App\Http\Controllers\CustomerController;
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ServiceController;
 use App\Http\Controllers\SupplyController;
 use Illuminate\Support\Facades\Route;
-use App\Models\Supply ;
 
 Route::get('/', function () {
     return view('welcome');
 });
 
 Route::middleware(['auth', 'verified'])->group(function () {
-Route::get('/dashboard', function () {
-    $supplies = Supply::orderBy('name')->get();
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
-    return view('dashboard', compact('supplies'));
-})->name('dashboard');
     Route::get('/orders', [OrderController::class, 'index'])->name('orders.index');
     Route::post('/orders', [OrderController::class, 'store'])->name('orders.store');
     Route::put('/orders/{order}', [OrderController::class, 'update'])->name('orders.update');
@@ -28,7 +24,6 @@ Route::get('/dashboard', function () {
     Route::post('/pricelist', [ServiceController::class, 'store'])->name('pricelist.store');
     Route::put('/pricelist/{service}', [ServiceController::class, 'update'])->name('pricelist.update');
     Route::delete('/pricelist/{service}', [ServiceController::class, 'destroy'])->name('pricelist.destroy');
-
 
     Route::get('/customers', [CustomerController::class, 'index'])->name('customers.index');
     Route::post('/customers', [CustomerController::class, 'store'])->name('customers.store');
